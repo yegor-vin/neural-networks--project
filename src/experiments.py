@@ -92,6 +92,13 @@ def run_experiment(name, loaders, classes, output_dir, *, epochs=10,
             history.append(row)
             pd.DataFrame(history).to_csv(output_dir / f"resnet18_{name}_history.csv", index=False)
             run.log(row, step=epoch)
+            if wandb_mode != "disabled":
+                backup = wandb.Artifact(f"resnet18_{name}_epoch", type="model",
+                                        metadata={"epoch": epoch, "best_epoch": best_epoch})
+                backup.add_file(str(checkpoint))
+                backup.add_file(str(output_dir / f"resnet18_{name}_history.csv"))
+                run.log_artifact(backup).wait()
+                print("Checkpoint a história zálohované vo W&B.")
             print(f"{name} epoch {epoch}/{epochs}: train={row['train/accuracy']:.4f}, "
                   f"valid={row['valid/accuracy']:.4f}, Pugeault A-B={row['valid_pug/accuracy']:.4f}")
         model.load_state_dict(torch.load(checkpoint, map_location=device, weights_only=True))
@@ -106,7 +113,8 @@ def run_experiment(name, loaders, classes, output_dir, *, epochs=10,
         if wandb_mode != "disabled":
             artifact = wandb.Artifact(f"resnet18_{name}", type="model", metadata=config)
             artifact.add_file(str(checkpoint))
-            run.log_artifact(artifact)
+            artifact.add_file(str(result_path))
+            run.log_artifact(artifact).wait()
     del model, optimizer, scheduler
     gc.collect()
     if device == "cuda":

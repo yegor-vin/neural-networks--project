@@ -1,9 +1,9 @@
-"""Download the three project datasets; retain only Pugeault RGB images."""
+"""Prepare ASL and Pugeault RGB; load synthetic data only when requested."""
 
 import shutil
 import subprocess
 import tarfile
-import zipfile
+import argparse
 from pathlib import Path
 
 
@@ -20,23 +20,24 @@ def download(url, name):
     return destination
 
 
-def prepare_data():
+def prepare_data(extra_data=False):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    sources = [
-        ("grassknoted/asl-alphabet", "asl-alphabet.zip",
-         DATA_DIR / "asl_alphabet_train/asl_alphabet_train"),
-        ("lexset/synthetic-asl-alphabet", "synthetic-asl-alphabet.zip",
-         DATA_DIR / "Train_Alphabet"),
-    ]
-    for dataset, filename, expected in sources:
-        marker = DATA_DIR / (filename + ".extracted")
-        if not marker.exists():
-            archive = download("https://www.kaggle.com/api/v1/datasets/download/" + dataset, filename)
-            with zipfile.ZipFile(archive) as z:
-                z.extractall(DATA_DIR)
-            if not expected.is_dir():
-                raise FileNotFoundError(f"Unexpected archive layout: {expected}")
-            marker.touch()
+    sources = [("grassknoted/asl-alphabet", ("asl_alphabet_train", "asl_alphabet_test"))]
+    if extra_data:
+        sources.append(("lexset/synthetic-asl-alphabet", ("Train_Alphabet",)))
+    for dataset, folders in sources:
+        if all((DATA_DIR / name).is_dir() for name in folders):
+            continue
+        import kagglehub
+        source = Path(kagglehub.dataset_download(dataset))
+        for name in folders:
+            origin, destination = source / name, DATA_DIR / name
+            if not origin.is_dir():
+                raise FileNotFoundError(f"Unexpected KaggleHub layout: {origin}")
+            if not destination.exists():
+                destination.symlink_to(origin, target_is_directory=True)
+            if not destination.is_dir():
+                raise FileNotFoundError(f"Invalid data path: {destination}")
     marker = DATA_DIR / "pugeault/.rgb_extracted"
     if not marker.exists():
         archive = download("https://www.cvssp.org/FingerSpellingKinect2011/fingerspelling5.tar.bz2",
@@ -59,4 +60,6 @@ def prepare_data():
 
 
 if __name__ == "__main__":
-    prepare_data()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--extra-data", action="store_true", help="Also prepare synthetic training data")
+    prepare_data(extra_data=parser.parse_args().extra_data)

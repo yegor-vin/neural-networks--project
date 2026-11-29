@@ -90,9 +90,14 @@ def _detect_file(path):
         return path, _worker_detector.detect_box(img)
 
 
-def compute_boxes(paths, cache_path, model_path=DEFAULT_MODEL, num_workers=None, save_every=2000):
+def compute_boxes(paths, cache_path, model_path=DEFAULT_MODEL, num_workers=None, save_every=2000, on_save=None):
     cache_path = Path(cache_path)
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+
+    def persist():
+        cache_path.write_text(json.dumps(cache))
+        if on_save is not None:
+            on_save(cache_path)
 
     keys = [str(p) for p in paths]
     todo = sorted(set(k for k in keys if k not in cache))
@@ -103,8 +108,8 @@ def compute_boxes(paths, cache_path, model_path=DEFAULT_MODEL, num_workers=None,
             for n, (k, box) in enumerate(tqdm(it, total=len(todo), desc="Detecting hands"), 1):
                 cache[k] = box
                 if n % save_every == 0:
-                    cache_path.write_text(json.dumps(cache))
-        cache_path.write_text(json.dumps(cache))
+                    persist()
+        persist()
 
     boxes = {k: cache[k] for k in keys}
     found = sum(b is not None for b in boxes.values())

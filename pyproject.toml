@@ -15,6 +15,7 @@ dependencies = [
     "tqdm>=4.70.0",
     "wandb>=0.30.0",
     "kaggle>=2.2.4",
+    "kagglehub>=0.3",
     "pillow>=12.3.0",
     "mediapipe>=1.2.3",
 ]
