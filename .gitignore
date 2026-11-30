@@ -5,3 +5,6 @@ __pycache__/
 .venv/
 .idea/
 .ipynb_checkpoints/
+eval_results/experiments/
+outputs/
+wandb/

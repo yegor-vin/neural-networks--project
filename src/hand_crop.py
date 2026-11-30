@@ -95,7 +95,9 @@ def compute_boxes(paths, cache_path, model_path=DEFAULT_MODEL, num_workers=None,
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
 
     def persist():
-        cache_path.write_text(json.dumps(cache))
+        temporary = cache_path.with_suffix(cache_path.suffix + ".tmp")
+        temporary.write_text(json.dumps(cache))
+        temporary.replace(cache_path)
         if on_save is not None:
             on_save(cache_path)
 

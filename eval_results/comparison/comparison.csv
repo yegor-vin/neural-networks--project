@@ -1,0 +1,6 @@
+variant,valid_accuracy,test_accuracy,test_pug_accuracy,test_pug_macro_f1,pug_gain_pp,best_epoch,train_n,valid_n,test_n,test_pug_n,wandb_url,status
+base,1,1,0.10020595489333571,0.07063638699968035,0.0,7,57600,14400,24,39329,https://forge.coreweave.com/wandb/romandunko111-slovensk-technick-univerzita-v-bratislave/asl-generalisation/runs/idac4wzw,verified
+aug,0.9979166666666667,1,0.16402654529736327,0.1281381506066169,6.382059040402756,3,57600,14400,24,39329,https://forge.coreweave.com/wandb/romandunko111-slovensk-technick-univerzita-v-bratislave/asl-generalisation/runs/ue17yw0w,verified
+extended,0.9949252136752137,1,0.18469831422105826,0.13902714323786705,8.449235932772254,1,74880,18720,24,39329,https://forge.coreweave.com/wandb/romandunko111-slovensk-technick-univerzita-v-bratislave/asl-generalisation/runs/3kx67mkf,verified
+crop,0.9990972222222222,1,0.1258358971751125,0.09125745544333434,2.56299422817768,5,57600,14400,24,39329,https://forge.coreweave.com/wandb/romandunko111-slovensk-technick-univerzita-v-bratislave/asl-generalisation/runs/zxp7el7w,verified
+combined,,,,,,,,,,,,missing_same_test_results
