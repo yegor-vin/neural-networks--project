@@ -151,6 +151,46 @@ def show_gradcam(model, target_layer, loader, classes, n=8, only=None, mean=(0.5
     plt.show()
 
 
+def show_gradcam_models(entries, classes, n=8, mean=(0.5,) * 3, std=(0.5,) * 3, title=None,
+                        seed=None):
+    """Grad-CAM of several models on the same source images.
+
+    entries: list of (name, model, loader). The loaders must index the same images in the same
+    order (e.g. test_pug from different build_loaders calls), but may preprocess them differently
+    (hand crop or not), so every model is shown on its own input.
+    """
+    lengths = {len(loader.dataset) for _, _, loader in entries}
+    if len(lengths) != 1:
+        raise ValueError(f"loaders index different images (lengths {sorted(lengths)})")
+    g = torch.Generator().manual_seed(seed) if seed is not None else None
+    idxs = torch.randperm(lengths.pop(), generator=g)[:n].tolist()
+
+    fig, axes = plt.subplots(2 * len(entries), len(idxs),
+                             figsize=(2.2 * len(idxs), 2.5 * 2 * len(entries)), squeeze=False)
+    for r, (name, model, loader) in enumerate(entries):
+        items = [loader.dataset[i] for i in idxs]
+        x = torch.stack([it[0] for it in items])
+        y = torch.tensor([it[1] for it in items])
+        model.eval()
+        with GradCAM(model, find_last_conv(model)) as gc:
+            cams, logits = gc(x)
+        probs = logits.softmax(1)
+        pred = probs.argmax(1)
+        for j in range(len(idxs)):
+            img = denormalize(x[j], mean, std)
+            axes[2 * r, j].imshow(img)
+            axes[2 * r, j].set_title(f"{name}: true {classes[y[j]]}", fontsize=9)
+            axes[2 * r + 1, j].imshow(overlay(img, cams[j]))
+            axes[2 * r + 1, j].set_title(f"pred {classes[pred[j]]} ({probs[j, pred[j]]:.0%})",
+                                         fontsize=9, color="black" if pred[j] == y[j] else "red")
+    for ax in axes.flat:
+        ax.axis("off")
+    if title:
+        fig.suptitle(title)
+    plt.tight_layout()
+    plt.show()
+
+
 def show_compare_classes(model, target_layer, image, classes, class_names, mean=(0.5,) * 3,
                          std=(0.5,) * 3):
     idxs = [classes.index(c) for c in class_names]
