@@ -20,6 +20,16 @@ def download(url, name):
     return destination
 
 
+def pugeault_ready():
+    """True if every person A-E has colour images for all 24 letters."""
+    root = DATA_DIR / "pugeault/dataset5"
+    for person in "ABCDE":
+        letters = [d for d in (root / person).glob("*") if d.is_dir() and any(d.glob("color_*.png"))]
+        if len(letters) < 24:
+            return False
+    return True
+
+
 def prepare_data(extra_data=False):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     sources = [("grassknoted/asl-alphabet", ("asl_alphabet_train", "asl_alphabet_test"))]
@@ -39,6 +49,8 @@ def prepare_data(extra_data=False):
             if not destination.is_dir():
                 raise FileNotFoundError(f"Invalid data path: {destination}")
     marker = DATA_DIR / "pugeault/.rgb_extracted"
+    if not marker.exists() and pugeault_ready():
+        marker.touch()  # data was copied in by hand (e.g. from data.zip); don't download it again
     if not marker.exists():
         archive = download("https://www.cvssp.org/FingerSpellingKinect2011/fingerspelling5.tar.bz2",
                            "fingerspelling5.tar.bz2")
