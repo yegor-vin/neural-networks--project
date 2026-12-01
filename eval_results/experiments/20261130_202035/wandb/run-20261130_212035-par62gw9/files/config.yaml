@@ -1,0 +1,121 @@
+_wandb:
+    value:
+        cli_version: 0.31.0
+        e:
+            01a22e1d-d131-728c-a508-51274807f349:
+                apple:
+                    ecpuCores: 6
+                    gpuCores: 10
+                    macModel: Mac17,3
+                    memoryGb: 24
+                    name: Apple M5
+                    pcpuCores: 4
+                    ramTotalBytes: "25769803776"
+                    swapTotalBytes: "10737418240"
+                codePath: src/project.ipynb
+                cpu:
+                    model: Apple M5
+                cpu_count: 10
+                cpu_count_logical: 10
+                disk:
+                    /:
+                        total: "994610155520"
+                        used: "193029210112"
+                email: xvinnyky@stuba.sk
+                executable: /Users/yegor/Informatics/Introduction to neural networks/Project-classification/.venv/bin/python
+                git:
+                    commit: 6f419a8bdcb46c7e64010d5d521054107a293e25
+                    remote: https://github.com/yegor-vin/neural-networks--project.git
+                host: Yegors-MacBook-Air.local
+                memory:
+                    total: "25769803776"
+                os: macOS-27.2-arm64-arm-64bit
+                program: src/project.ipynb
+                python: CPython 3.12.14
+                root: ../eval_results/experiments/20261130_202035
+                startedAt: "2026-11-30T20:20:35.756619Z"
+                writerId: 01a22e1d-d131-728c-a508-51274807f349
+        m: []
+        python_version: 3.12.14
+        t:
+            "1":
+                - 1
+                - 5
+                - 41
+                - 53
+            "2":
+                - 1
+                - 5
+                - 41
+                - 53
+            "3":
+                - 2
+                - 13
+                - 16
+                - 61
+                - 62
+            "4": 3.12.14
+            "5": 0.31.0
+            "8":
+                - 1
+            "12": 0.31.0
+            "13": darwin-arm64
+architecture:
+    value: resnet18
+augmentation:
+    value: false
+batch_size:
+    value: 128
+checkpoint_selection:
+    value: valid_pug_accuracy
+classes:
+    value:
+        - A
+        - B
+        - C
+        - D
+        - E
+        - F
+        - G
+        - H
+        - I
+        - K
+        - L
+        - M
+        - "N"
+        - O
+        - P
+        - Q
+        - R
+        - S
+        - T
+        - U
+        - V
+        - W
+        - X
+        - "Y"
+crop_hands:
+    value: false
+epochs:
+    value: 10
+extra_data:
+    value: false
+image_size:
+    value: 160
+lr:
+    value: 0.0001
+seed:
+    value: 42
+split_sizes:
+    value:
+        test: 24
+        test_pug: 39329
+        train: 57600
+        valid: 14400
+        valid_pug: 26445
+variant:
+    value: base
+weight_decay:
+    value: 0.01
+weights:
+    value: IMAGENET1K_V1
