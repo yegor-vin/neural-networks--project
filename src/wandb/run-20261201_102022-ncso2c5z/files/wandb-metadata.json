@@ -1,0 +1,40 @@
+{
+  "os":  "macOS-27.2-arm64-arm-64bit",
+  "python":  "CPython 3.12.14",
+  "startedAt":  "2026-12-01T09:20:22.024775Z",
+  "program":  "src/project.ipynb",
+  "codePath":  "src/project.ipynb",
+  "git":  {
+    "remote":  "https://github.com/yegor-vin/neural-networks--project.git",
+    "commit":  "6f419a8bdcb46c7e64010d5d521054107a293e25"
+  },
+  "email":  "xvinnyky@stuba.sk",
+  "root":  "/Users/yegor/Informatics/Introduction to neural networks/Project-classification/src",
+  "host":  "Yegors-MacBook-Air.local",
+  "executable":  "/Users/yegor/Informatics/Introduction to neural networks/Project-classification/.venv/bin/python",
+  "cpu_count":  10,
+  "cpu_count_logical":  10,
+  "disk":  {
+    "/":  {
+      "total":  "994610155520",
+      "used":  "193481605120"
+    }
+  },
+  "memory":  {
+    "total":  "25769803776"
+  },
+  "cpu":  {
+    "model":  "Apple M5"
+  },
+  "apple":  {
+    "name":  "Apple M5",
+    "ecpuCores":  6,
+    "pcpuCores":  4,
+    "gpuCores":  10,
+    "memoryGb":  24,
+    "swapTotalBytes":  "10737418240",
+    "ramTotalBytes":  "25769803776",
+    "macModel":  "Mac17,3"
+  },
+  "writerId":  "01a230e7-b80d-761e-85dc-16d8f061fc3b"
+}

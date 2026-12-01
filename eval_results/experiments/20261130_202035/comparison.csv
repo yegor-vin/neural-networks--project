@@ -1,0 +1,5 @@
+variant,best_epoch,valid_accuracy,valid_pug_accuracy,test_accuracy,test_macro_f1,test_n,test_pug_accuracy,test_pug_macro_f1,test_pug_n,wandb_url,pug_gain_pp
+aug,1,0.9902777777777778,0.12966534316505957,1.0,1.0,24,0.16895929212540364,0.13152722675085696,39329,https://forge.coreweave.com/wandb/xvinnyky-stu/asl-generalisation/runs/e75uh8z4,6.793968827074169
+base,9,1.0,0.08364530156929477,1.0,1.0,24,0.10101960385466195,0.07001592874909851,39329,https://forge.coreweave.com/wandb/xvinnyky-stu/asl-generalisation/runs/par62gw9,0.0
+crop,5,0.9988888888888889,0.11045566269616185,1.0,1.0,24,0.11513132802766407,0.08254710460057722,39329,https://forge.coreweave.com/wandb/xvinnyky-stu/asl-generalisation/runs/21g4cu1u,1.4111724173002118
+extended,6,0.999732905982906,0.18067687653620723,1.0,1.0,24,0.17717206132879046,0.1383896992964091,39329,https://forge.coreweave.com/wandb/xvinnyky-stu/asl-generalisation/runs/k95h3x7l,7.6152457474128505
